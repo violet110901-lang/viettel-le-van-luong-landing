@@ -181,6 +181,85 @@
     </div>
   </div>
 
+  <div class="flow-title">Trường hợp · Trước khi bạn tới (2.6) — Vùng 2/3 có / không</div>
+  <p class="flow-sub">Vùng 2 "Giấy tờ" ẩn khi danh mục trống. Vùng 3 "Tiện ích" ẩn khi CH chưa gán tiện ích. Trường hợp đủ 3 vùng = trang chính ở trên.</p>
+
+  <div class="row">
+    <div class="step">
+      <div class="step-head"><span class="step-num">d</span><div class="step-title">Vùng 2 OFF<small>không hiển thị giấy tờ</small></div></div>
+      <div class="phone"><iframe src="index.html?beforestate=noDocs" title="Vùng 2 OFF" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?beforestate=noDocs" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">e</span><div class="step-title">Vùng 3 OFF<small>không có tiện ích</small></div></div>
+      <div class="phone"><iframe src="index.html?beforestate=noUtils" title="Vùng 3 OFF" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?beforestate=noUtils" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">f</span><div class="step-title">Chỉ còn Vùng 1<small>cả 2 và 3 đều OFF</small></div></div>
+      <div class="phone"><iframe src="index.html?beforestate=minimal" title="Chỉ V1" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?beforestate=minimal" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">l</span><div class="step-title">Nhiều tiện ích<small>hiện nút "+N"</small></div></div>
+      <div class="phone"><iframe src="index.html?utilsstate=overflow" title="Overflow tiện ích" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?utilsstate=overflow" target="_blank">Mở riêng ↗</a></div>
+    </div>
+  </div>
+
+  <div class="flow-title">Trường hợp · Vùng 1 Giờ mở cửa (2.6) — Banner khi CH Tạm ngưng/Đóng cửa</div>
+  <p class="flow-sub">Khối "Giờ mở cửa" hiển thị banner thông báo ở đầu khi CH ở trạng thái Tạm ngưng/Đóng cửa (kèm giờ mở lại nếu có).</p>
+
+  <div class="row">
+    <div class="step">
+      <div class="step-head"><span class="step-num">m</span><div class="step-title">V1 Tạm ngưng<small>banner vàng</small></div></div>
+      <div class="phone"><iframe src="index.html?beforestate=storePause" title="V1 Tạm ngưng" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?beforestate=storePause" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">n</span><div class="step-title">V1 Đã đóng cửa<small>banner đỏ nhạt</small></div></div>
+      <div class="phone"><iframe src="index.html?beforestate=storeClosed" title="V1 Đóng" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?beforestate=storeClosed" target="_blank">Mở riêng ↗</a></div>
+    </div>
+  </div>
+
+  <div class="flow-title">Trường hợp · Cửa hàng gần đây (2.7)</div>
+  <p class="flow-sub">Nhãn trạng thái từng CH / danh sách rỗng / tắt thời gian chờ / tắt button "Dùng vị trí".</p>
+
+  <div class="row">
+    <div class="step">
+      <div class="step-head"><span class="step-num">g</span><div class="step-title">Mix trạng thái<small>vài CH Tạm ngưng / Đóng cửa</small></div></div>
+      <div class="phone"><iframe src="index.html?nearbystate=mix" title="Mix" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?nearbystate=mix" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">h</span><div class="step-title">Danh sách rỗng<small>không có CH trong bán kính</small></div></div>
+      <div class="phone"><iframe src="index.html?nearbystate=empty" title="Rỗng" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?nearbystate=empty" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">i</span><div class="step-title">Ẩn "~X phút chờ"<small>CMS tắt thời gian chờ</small></div></div>
+      <div class="phone"><iframe src="index.html?nearbystate=noWait" title="Ẩn phút chờ" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?nearbystate=noWait" target="_blank">Mở riêng ↗</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><span class="step-num">j</span><div class="step-title">Ẩn "Dùng vị trí"<small>CMS tắt button</small></div></div>
+      <div class="phone"><iframe src="index.html?nearbystate=noLocation" title="Ẩn vị trí" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?nearbystate=noLocation" target="_blank">Mở riêng ↗</a></div>
+    </div>
+  </div>
+
+  <div class="flow-title">Trường hợp · Hỗ trợ online (2.5) — Icon ON/OFF</div>
+  <p class="flow-sub">Icon điều hướng nghiệp vụ có thể bật/tắt riêng trên CMS.</p>
+
+  <div class="row">
+    <div class="step">
+      <div class="step-head"><span class="step-num">k</span><div class="step-title">Icon bị tắt một phần<small>chỉ còn icon đầu mỗi nhóm</small></div></div>
+      <div class="phone"><iframe src="index.html?servicesstate=iconsOff" title="Icons OFF" loading="lazy"></iframe></div>
+      <div class="step-link"><a href="index.html?servicesstate=iconsOff" target="_blank">Mở riêng ↗</a></div>
+    </div>
+  </div>
+
 </div>
 
 <div class="hint">
