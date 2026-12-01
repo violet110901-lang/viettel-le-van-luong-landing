@@ -152,6 +152,25 @@
   body.statecase.has-nearby #nearby{display:block}
   body.statecase{padding-bottom:0 !important;background:#f5f5f5}
   body.statecase .hero{padding:24px 0}
+
+  /* Mode onlybefore: chỉ hiện section Trước khi bạn tới */
+  body.onlybefore header,body.onlybefore .hero,body.onlybefore #booking,body.onlybefore #services,body.onlybefore #nearby,body.onlybefore #support,body.onlybefore footer,body.onlybefore .tammi-fab,body.onlybefore .mbar{display:none !important}
+  body.onlybefore{padding-bottom:0 !important;background:#fff}
+  body.onlybefore #before{padding:28px 0 32px}
+  body.onlybefore.hide-docs #before .before3 .bcard.d1{display:none !important}
+  body.onlybefore.hide-docs #before .before3{grid-template-columns:1fr !important;max-width:600px}
+  body.onlybefore.hide-utils #before .amen-strip{display:none !important}
+
+  /* Mode onlynearby: chỉ hiện section Cửa hàng gần đây */
+  body.onlynearby header,body.onlynearby .hero,body.onlynearby #booking,body.onlynearby #services,body.onlynearby #before,body.onlynearby #support,body.onlynearby footer,body.onlynearby .tammi-fab,body.onlynearby .mbar{display:none !important}
+  body.onlynearby{padding-bottom:0 !important;background:#fff}
+  body.onlynearby #nearby{padding:28px 0 32px}
+
+  /* Nhãn trạng thái CH gần đây */
+  .near .meta .pause{color:#854d0e;background:#fef9c3;border:1px solid #fde047;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .near .meta .pause::before{content:"";width:6px;height:6px;border-radius:50%;background:#ca8a04;flex:none}
+  .near .meta .closed{color:#737373;background:#f5f5f5;border:1px solid #d4d4d8;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .near .meta .closed::before{content:"";width:6px;height:6px;border-radius:50%;background:#a3a3a3;flex:none}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #d1f2dc}50%{box-shadow:0 0 0 6px rgba(22,163,74,.08)}}
   .hero .addr{display:flex;gap:10px;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-bottom:8px;max-width:440px}
   .hero .addr svg{flex:none;margin-top:3px;color:var(--red)}
@@ -1357,6 +1376,24 @@
         document.body.classList.add('has-nearby');
       }
       if(addr&&addr.parentNode)addr.parentNode.insertBefore(ban,addr.nextSibling);
+    }
+    // Trường hợp "Trước khi bạn tới" (2.6): vùng 2/3 ẩn
+    var bs=p.get('beforestate');
+    if(bs){
+      document.body.classList.add('onlybefore');
+      if(bs==='noDocs'||bs==='minimal')document.body.classList.add('hide-docs');
+      if(bs==='noUtils'||bs==='minimal')document.body.classList.add('hide-utils');
+    }
+    // Trường hợp "Cửa hàng gần đây" (2.7): nhãn trạng thái mix
+    var ns=p.get('nearbystate');
+    if(ns){
+      document.body.classList.add('onlynearby');
+      if(ns==='mix'){
+        var opens=document.querySelectorAll('.near .meta .open');
+        // CH2 Tạm ngưng, CH4 Đóng cửa; CH 1, 3, 5 giữ Mở cửa
+        if(opens[1]){opens[1].className='pause';opens[1].textContent='Tạm ngưng';}
+        if(opens[3]){opens[3].className='closed';opens[3].textContent='Đã đóng cửa';}
+      }
     }
     var s=p.get('formstate');
     if(!s)return;
