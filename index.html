@@ -129,8 +129,29 @@
   .rate{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;flex-wrap:wrap}
   .rate .stars{color:#f5a623;font-size:15px;letter-spacing:1px}
   .rate b{font-size:15px}.rate span{color:var(--muted);font-size:14px}
-  .rate .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#16a34a;font-weight:600;background:#e9f9ef;padding:3px 9px;border-radius:999px}
+  .rate .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#16a34a;font-weight:600;background:#e9f9ef;padding:3px 9px;border-radius:999px;border:1px solid transparent}
   .rate .live i{width:7px;height:7px;border-radius:50%;background:#16a34a;font-style:normal;animation:pulse 2s infinite}
+  .rate .live.sapdong{background:#fff7ed;color:#d97706;border-color:#fde68a}
+  .rate .live.sapdong i{background:#f59e0b}
+  .rate .live.tamngung{background:#fef9c3;color:#854d0e;border-color:#fde047}
+  .rate .live.tamngung i{background:#eab308;animation:none}
+  .rate .live.dongcua{background:#f5f5f5;color:#737373;border-color:#d4d4d8}
+  .rate .live.dongcua i{background:#a3a3a3;animation:none}
+  .state-banner{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:12px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+  .state-banner svg{width:18px;height:18px;flex:none;margin-top:1px}
+  .state-banner.warn{background:#fff7ed;border:1px solid #fde68a;color:#92400e}
+  .state-banner.warn svg{color:#d97706}
+  .state-banner.pause{background:#fef9c3;border:1px solid #fde047;color:#713f12}
+  .state-banner.pause svg{color:#ca8a04}
+  .state-banner.closed{background:#f5f5f5;border:1px solid #d4d4d8;color:#52525b}
+  .state-banner.closed svg{color:#737373}
+
+  /* Mode statecase cho preview-desktop: chỉ hiện hero + optional nearby */
+  body.statecase header,body.statecase #booking,body.statecase #services,body.statecase #before,body.statecase #support,body.statecase footer,body.statecase .tammi-fab,body.statecase .mbar{display:none !important}
+  body.statecase #nearby{display:none}
+  body.statecase.has-nearby #nearby{display:block}
+  body.statecase{padding-bottom:0 !important;background:#f5f5f5}
+  body.statecase .hero{padding:24px 0}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #d1f2dc}50%{box-shadow:0 0 0 6px rgba(22,163,74,.08)}}
   .hero .addr{display:flex;gap:10px;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-bottom:8px;max-width:440px}
   .hero .addr svg{flex:none;margin-top:3px;color:var(--red)}
@@ -1311,6 +1332,32 @@
     var p=new URLSearchParams(location.search);
     if(p.get('onlyform')==='1')document.body.classList.add('onlyform');
     if(p.get('fullsection')==='1')document.body.classList.add('fullsection');
+    // Trạng thái cửa hàng cho preview mục 2.3
+    var ss=p.get('storestate');
+    if(ss){
+      document.body.classList.add('statecase');
+      var live=document.querySelector('.rate .live');
+      var addr=document.querySelector('.hero .addr');
+      var ban=document.createElement('div');ban.className='state-banner';
+      var alertIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+      var pauseIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg>';
+      var closedIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+      if(ss==='sapdong'){
+        if(live){live.classList.add('sapdong');live.innerHTML='<i></i>Đang mở · Sắp đóng cửa';}
+        ban.classList.add('warn');
+        ban.innerHTML=alertIc+'<div>Cửa hàng sắp đóng cửa lúc <b>20:00</b>. Quý khách nên đến sớm hoặc chọn cửa hàng gần đây.</div>';
+      } else if(ss==='tamngung'){
+        if(live){live.classList.add('tamngung');live.innerHTML='<i></i>Tạm ngưng';}
+        ban.classList.add('pause');
+        ban.innerHTML=pauseIc+'<div>Cửa hàng tạm ngưng phục vụ. Dự kiến mở lại lúc <b>08:00 ngày 03/12/2026</b>. Quý khách vui lòng chọn cửa hàng gần đây.</div>';
+      } else if(ss==='dongcua'){
+        if(live){live.classList.add('dongcua');live.innerHTML='<i></i>Đã đóng cửa';}
+        ban.classList.add('closed');
+        ban.innerHTML=closedIc+'<div>Cửa hàng đã đóng cửa. Vui lòng xem gợi ý các cửa hàng gần đây bên dưới.</div>';
+        document.body.classList.add('has-nearby');
+      }
+      if(addr&&addr.parentNode)addr.parentNode.insertBefore(ban,addr.nextSibling);
+    }
     var s=p.get('formstate');
     if(!s)return;
     var DEMO={svc:'Đổi SIM chính chủ',time:'14:30 · Thứ 6, 14/11/2026',code:'ABCD1234'};
