@@ -135,16 +135,16 @@
   .rate .live.sapdong i{background:#f59e0b}
   .rate .live.tamngung{background:#fef9c3;color:#854d0e;border-color:#fde047}
   .rate .live.tamngung i{background:#eab308;animation:none}
-  .rate .live.dongcua{background:#f5f5f5;color:#737373;border-color:#d4d4d8}
-  .rate .live.dongcua i{background:#a3a3a3;animation:none}
-  .state-banner{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:12px;font-size:13.5px;line-height:1.55;margin:0 0 16px}
+  .rate .live.dongcua{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+  .rate .live.dongcua i{background:#ef4444;animation:none}
+  .state-banner{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:12px;font-size:13.5px;line-height:1.55;margin:0 0 16px;max-width:520px}
   .state-banner svg{width:18px;height:18px;flex:none;margin-top:1px}
   .state-banner.warn{background:#fff7ed;border:1px solid #fde68a;color:#92400e}
   .state-banner.warn svg{color:#d97706}
   .state-banner.pause{background:#fef9c3;border:1px solid #fde047;color:#713f12}
   .state-banner.pause svg{color:#ca8a04}
-  .state-banner.closed{background:#f5f5f5;border:1px solid #d4d4d8;color:#52525b}
-  .state-banner.closed svg{color:#737373}
+  .state-banner.closed{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+  .state-banner.closed svg{color:#dc2626}
 
   /* Mode statecase cho preview-desktop: chỉ hiện hero + optional nearby */
   body.statecase header,body.statecase #booking,body.statecase #services,body.statecase #before,body.statecase #support,body.statecase footer,body.statecase .tammi-fab,body.statecase .mbar{display:none !important}
@@ -169,8 +169,24 @@
   /* Nhãn trạng thái CH gần đây */
   .near .meta .pause{color:#854d0e;background:#fef9c3;border:1px solid #fde047;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
   .near .meta .pause::before{content:"";width:6px;height:6px;border-radius:50%;background:#ca8a04;flex:none}
-  .near .meta .closed{color:#737373;background:#f5f5f5;border:1px solid #d4d4d8;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
-  .near .meta .closed::before{content:"";width:6px;height:6px;border-radius:50%;background:#a3a3a3;flex:none}
+  .near .meta .closed{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .near .meta .closed::before{content:"";width:6px;height:6px;border-radius:50%;background:#ef4444;flex:none}
+  .near .meta .wait{color:var(--muted);font-size:11.5px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+  .near .meta .wait::before{content:"⏱";font-size:12px}
+
+  /* Mode cho các case PYC còn lại */
+  body.onlyservices header,body.onlyservices .hero,body.onlyservices #booking,body.onlyservices #before,body.onlyservices #nearby,body.onlyservices #support,body.onlyservices footer,body.onlyservices .tammi-fab,body.onlyservices .mbar{display:none !important}
+  body.onlyservices{padding-bottom:0 !important;background:#fff}
+  body.onlyservices #services{padding:28px 0 32px}
+  body.hide-icons-off .svc-row .g-btns .svc-tab:nth-child(n+2){display:none !important}
+  body.near-empty .near-list{display:none !important}
+  body.near-empty .near-empty-msg{display:block !important}
+  body.near-nowait .near .meta .wait{display:none !important}
+  body.near-nolocation #useMyLocationBtn{display:none !important}
+  .near-empty-msg{display:none;padding:28px 20px;text-align:center;background:#f8f8f8;border:1px dashed var(--line-2);border-radius:12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .near-empty-msg b{display:block;color:var(--ink);margin-bottom:6px;font-size:14px}
+  .amen-more{display:inline-flex;align-items:center;gap:6px;background:var(--red-soft);color:var(--red);border:1px dashed var(--red);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .amen-more:hover{background:var(--red);color:#fff;border-style:solid}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #d1f2dc}50%{box-shadow:0 0 0 6px rgba(22,163,74,.08)}}
   .hero .addr{display:flex;gap:10px;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-bottom:8px;max-width:440px}
   .hero .addr svg{flex:none;margin-top:3px;color:var(--red)}
@@ -1018,12 +1034,13 @@
         <img class="tammi-ava sm" src="assets/tammi/run.png" alt="Tammi" loading="lazy">
         <div class="ht"><h2>Cửa hàng trực tiếp gần đây</h2><p class="lead">Bấm chọn để bản đồ chỉ đường và ước lượng khoảng cách.</p></div>
       </div>
-      <div class="side"><a href="https://viettel.vn/he-thong-cua-hang" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Xem tất cả cửa hàng</a></div>
+      <div class="side" style="display:flex;gap:8px;flex-wrap:wrap"><button id="useMyLocationBtn" class="btn btn-ghost btn-sm" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2"/></svg>Dùng vị trí của tôi</button><a href="https://viettel.vn/he-thong-cua-hang" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Xem tất cả cửa hàng</a></div>
     </div>
     <div class="loc-grid reveal">
       <div class="map-box"><iframe id="nearMap" title="Bản đồ Viettel Telecom Cửa hàng Lê Văn Lương Hà Nội" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?cid=12043858707629285429&amp;output=embed"></iframe></div>
       <div>
         <div class="near-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/><path d="M17.6 6.4A9 9 0 1 0 6.4 17.6"/></svg>Bấm vào cửa hàng bên dưới để xem đường đi trên bản đồ.</div>
+        <div class="near-empty-msg"><b>Chưa có cửa hàng gần đây trong khu vực</b>Bạn có thể xem tất cả cửa hàng Viettel trên hệ thống hoặc mở rộng bán kính tìm kiếm.</div>
         <div class="near-list" id="nearList">
           <div class="near" data-d="Viettel 82 Lê Trọng Tấn Hà Nội"><span class="no">01</span><div class="ni"><div class="top"><h4>CHTT Lê Trọng Tấn</h4><span class="dist">~1,6 km</span></div><div class="a">Số 82 Lê Trọng Tấn, Phường Phương Liệt</div><div class="meta"><span class="open">Đang mở · 08:00–20:00</span><span>024 6285 1666</span></div></div><a class="go" onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=Viettel+82+Lê+Trọng+Tấn+Hà+Nội" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <div class="near" data-d="Viettel 1172 Đường Láng Hà Nội"><span class="no">02</span><div class="ni"><div class="top"><h4>CHTT 1172 Đường Láng</h4><span class="dist">~2,3 km</span></div><div class="a">Số 1172 đường Láng, Phường Láng, Đống Đa</div><div class="meta"><span class="open">Đang mở · 08:00–20:00</span><span>024 6266 6668</span></div></div><a class="go" onclick="event.stopPropagation()" href="https://www.google.com/maps/search/?api=1&query=Viettel+1172+Đường+Láng+Hà+Nội" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -1384,17 +1401,66 @@
       if(bs==='noDocs'||bs==='minimal')document.body.classList.add('hide-docs');
       if(bs==='noUtils'||bs==='minimal')document.body.classList.add('hide-utils');
     }
-    // Trường hợp "Cửa hàng gần đây" (2.7): nhãn trạng thái mix
+    // Trường hợp "Cửa hàng gần đây" (2.7)
     var ns=p.get('nearbystate');
     if(ns){
       document.body.classList.add('onlynearby');
       if(ns==='mix'){
         var opens=document.querySelectorAll('.near .meta .open');
-        // CH2 Tạm ngưng, CH4 Đóng cửa; CH 1, 3, 5 giữ Mở cửa
         if(opens[1]){opens[1].className='pause';opens[1].textContent='Tạm ngưng';}
         if(opens[3]){opens[3].className='closed';opens[3].textContent='Đã đóng cửa';}
+      } else if(ns==='empty'){
+        document.body.classList.add('near-empty');
+      } else if(ns==='noWait'){
+        document.body.classList.add('near-nowait');
+      } else if(ns==='noLocation'){
+        document.body.classList.add('near-nolocation');
       }
     }
+    // Trường hợp "Hỗ trợ online" (2.5): 1 vài icon OFF
+    if(p.get('servicesstate')==='iconsOff'){
+      document.body.classList.add('onlyservices','hide-icons-off');
+    }
+    // Trường hợp "Trước khi bạn tới" Vùng 3 (2.6): nhiều tiện ích >8
+    if(p.get('utilsstate')==='overflow'){
+      document.body.classList.add('onlybefore');
+      var strip=document.querySelector('.amen-strip');
+      if(strip){
+        var extras=['Thanh toán QR Momo','Giao hàng tận nhà','Giữ xe miễn phí','Quầy ưu tiên người cao tuổi','Đổi trả trong 7 ngày','Hỗ trợ tiếng Anh','Phòng VIP'];
+        for(var i=0;i<extras.length;i++){
+          var c=document.createElement('span');c.className='amen-chip';
+          c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'+extras[i];
+          strip.appendChild(c);
+        }
+        var btn=document.createElement('button');btn.className='amen-more';btn.type='button';
+        btn.innerHTML='+'+extras.length+' tiện ích khác';
+        btn.onclick=function(){alert('Xem danh sách đầy đủ tiện ích (demo)');};
+        strip.appendChild(btn);
+      }
+    }
+    // Trường hợp Vùng 1 (2.6): banner thông báo trạng thái trong khối Giờ mở cửa
+    if(bs==='storePause'||bs==='storeClosed'){
+      var bcard=document.querySelector('#before .before3 .bcard:first-child');
+      var openNow=bcard&&bcard.querySelector('.open-now');
+      var v1Ban=document.createElement('div');v1Ban.className='state-banner';v1Ban.style.margin='12px 0 0';
+      if(bs==='storePause'){
+        if(openNow){openNow.textContent='Tạm ngưng';openNow.style.background='#fef9c3';openNow.style.color='#854d0e';}
+        v1Ban.classList.add('pause');
+        v1Ban.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg><div>Cửa hàng tạm ngưng phục vụ. Dự kiến mở lại <b>08:00 ngày 03/12/2026</b>.</div>';
+      } else {
+        if(openNow){openNow.textContent='Đã đóng cửa';openNow.style.background='#fef2f2';openNow.style.color='#b91c1c';}
+        v1Ban.classList.add('closed');
+        v1Ban.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><div><b>Cửa hàng đã đóng cửa.</b> Vui lòng chọn cửa hàng gần đây hoặc gọi hotline.</div>';
+      }
+      if(bcard&&bcard.firstChild)bcard.insertBefore(v1Ban,bcard.firstChild.nextSibling);
+    }
+    // Inject "~X phút chờ" vào mỗi CH gần đây (default demo)
+    var waits=['~5','~8','~3','~10','~4'];
+    document.querySelectorAll('.near .meta').forEach(function(m,i){
+      if(m.querySelector('.wait'))return;
+      var w=document.createElement('span');w.className='wait';w.textContent=waits[i]+' phút chờ';
+      if(m.children.length>=2)m.insertBefore(w,m.children[1]);else m.appendChild(w);
+    });
     var s=p.get('formstate');
     if(!s)return;
     var DEMO={svc:'Đổi SIM chính chủ',time:'14:30 · Thứ 6, 14/11/2026',code:'ABCD1234'};
